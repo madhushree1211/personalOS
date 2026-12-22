@@ -11,7 +11,8 @@ from app.models import InvestmentApproval
 client = TestClient(app)
 
 
-def test_startup_rejects_missing_or_short_jwt_secret(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_startup_rejects_missing_or_short_jwt_secret(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    monkeypatch.chdir(tmp_path)
     original_env = os.environ.get("ENV")
     original_secret = os.environ.get("JWT_SECRET")
     monkeypatch.setenv("ENV", "development")
