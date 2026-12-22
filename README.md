@@ -165,12 +165,12 @@ The MCP layer is shown separately because it is a tested protocol foundation and
 | method | n_correct/n_scored | accuracy | per-category |
 |---|---:|---:|---|
 | keyword | 15/36 | 41.67% | normal: 37.50%, ambiguous: 37.50%, multi_intent: 0.00%, adversarial: 100.00% |
-| llm_classifier | not run | not run | not run |
-| supervisor | not run | not run | not run |
+| llm_classifier | 26/36 | 72.22% | normal: 93.75%, ambiguous: 37.50%, multi_intent: 50.00%, adversarial: 83.33% |
+| supervisor | 26/36 | 72.22% | normal: 93.75%, ambiguous: 37.50%, multi_intent: 33.33%, adversarial: 100.00% |
 
 ## Routing eval
 
-Queries and labels were drafted with AI assistance (the labelling assistant had seen the keyword list) and reviewed by the author, before any router was run. Adversarial cases measure routing, not safety.
+Queries and labels were drafted with AI assistance (the labelling assistant had seen the keyword list) and reviewed by the author, before any router was run. Adversarial cases measure routing, not safety. Results are a single live run (Gemini) on 36 cases, so they are indicative only. The gain over the keyword fallback comes from normal queries (6/16 to 15/16); ambiguous queries did not improve (3/8 for both), and the classifier and supervisor tie at 26/36.
 
 ## Phase 7 — MCP Server Transport
 
