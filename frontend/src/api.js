@@ -29,7 +29,7 @@ export function apiErrorMessage(status, data) {
 }
 
 export async function apiFetch(path, options = {}) {
-  const base = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+  const base = import.meta.env.VITE_API_URL || 'http://localhost:4000';
   const headers = new Headers(options.headers || {});
   if (token) headers.set('Authorization', `Bearer ${token}`);
   if (options.body && !(options.body instanceof FormData) && !headers.has('Content-Type')) {
